@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>In The Drawer: Forgotten - Future Level</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&display=swap');
+        @import url('https://fonts.cdnfonts.com/css/1942-report-2');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body, html {
+            height: 100%;
+            width: 100%;
+            background-color: white;
+            color: #333;
+            font-family: "1942 report";
+        }
+
+        .top-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 60px;
+            background-color: black;
+            z-index: 10;
+            transition: height 0.3s ease-in-out;
+        }
+
+        .logo {
+            position: fixed;
+            left: 20px;
+            top: 10px;
+            width: 40px;
+            height: 40px;
+            background-image: url('assets/logo.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            z-index: 20;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.1);
+        }
+
+        .games-btn {
+            position: fixed;
+            right: 20px;
+            top: 10px;
+            font-size: 1.1rem;
+            padding: 10px 20px;
+            background-color: transparent;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            border-radius: 5px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 20;
+        }
+
+        .games-btn:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-color: white;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+        }
+
+        .game-item {
+            position: fixed;
+            top: 70px;
+            left: 20px;
+            padding: 12px 24px;
+            font-family: "Google Sans Code";
+            font-size: 1.1rem;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 5px;
+            opacity: 0;
+            transform: translateY(-20px);
+            transition: all 0.3s ease-in-out;
+            z-index: 15;
+            background-color: rgba(0, 0, 0, 0.8);
+            cursor: pointer;
+            pointer-events: none;
+            color: white;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .game-item.show {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: all;
+        }
+
+        .game-item:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-color: white;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .hover-area {
+            position: fixed;
+            top: 60px;
+            left: 0;
+            width: 100%;
+            height: 0;
+            z-index: 12;
+            pointer-events: none;
+        }
+
+        .hover-area.active {
+            height: 90px;
+            pointer-events: all;
+        }
+
+        .product-section {
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 100px 40px 40px;
+            gap: 80px;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .product-image-container {
+            flex: 1.2;
+            max-width: 800px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .product-image {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+        }
+
+        .product-image img {
+            width: 100%;
+            max-width: 800px;
+            height: auto;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .product-image img:hover {
+            transform: scale(1.02);
+        }
+
+        .coming-soon {
+            font-size: 1.3rem;
+            color: white;
+            font-weight: bold;
+            font-family: "Google Sans Code";
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            background-color: black;
+            padding: 20px 0;
+            display: block;
+            border: 2px solid black;
+            transition: all 0.3s ease;
+            width: 100%;
+            max-width: 800px;
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .coming-soon:hover {
+            background-color: #333;
+            border-color: #333;
+        }
+
+        .product-info {
+            flex: 0.8;
+            max-width: 500px;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            height: auto;
+        }
+
+        .product-title {
+            font-size: 3rem;
+            margin-bottom: 25px;
+            color: black;
+            font-family: "1942 report";
+            font-weight: 700;
+        }
+
+        .product-price {
+            font-size: 2rem;
+            color: black;
+            font-weight: bold;
+            margin-bottom: 35px;
+            font-family: "Google Sans Code";
+        }
+
+        .game-description {
+            font-size: 1.1rem;
+            color: #666;
+            line-height: 1.7;
+            font-family: "Google Sans Code";
+        }
+
+    </style>
+</head>
+<body>
+    <div class="top-bar"></div>
+
+    <div class="hover-area"></div>
+
+    <a href="http://FUTURE-LEVEL.github.io/inthedrawer-forgotten" class="game-item">In The Drawer</a>
+
+    <a href="https://FUTURE-LEVEL.github.io" class="logo"></a>
+
+    <button class="games-btn">Games</button>
+
+    <section class="product-section">
+        <div class="product-image-container">
+            <div class="product-image">
+                <img src="assets/inthedrawer-forgotten.jpg" alt="In The Drawer: Forgotten">
+            </div>
+            <div class="coming-soon">Coming soon...</div>
+        </div>
+        <div class="product-info">
+            <h1 class="product-title">In The Drawer: Forgotten</h1>
+            <div class="product-price">Free</div>
+            <p class="game-description">
+                A peaceful walk through the forest takes an unexpected turn when you're struck on the head and lose consciousness. When you wake up, you find yourself in a strange, mysterious house with no clear way out. The rooms are filled with oddities and hidden clues, and every corner seems to whisper secrets.<br><br>
+                
+                Gather items, piece together puzzles, and uncover the stories behind this enigmatic place. With each discovery, the house seems to shift around you, revealing new mysteries and unexpected challenges. But time isn't your only enemy here—something about this house feels... familiar.<br><br>
+                
+                What's hidden in the drawers? What does the house want from you? Unravel the secrets, but be careful where your curiosity leads.
+            </p>
+        </div>
+    </section>
+
+    <script>
+        const gamesButton = document.querySelector('.games-btn');
+        const topBar = document.querySelector('.top-bar');
+        const gameItem = document.querySelector('.game-item');
+        const hoverArea = document.querySelector('.hover-area');
+        const logoLink = document.querySelector('.logo');
+
+        let isExpanded = false;
+        let collapseTimeout = null;
+
+        function expandTopBar() {
+            clearTimeout(collapseTimeout);
+            isExpanded = true;
+            topBar.style.height = '150px';
+            gameItem.classList.add('show');
+            hoverArea.classList.add('active');
+        }
+
+        function collapseTopBar() {
+            if (isExpanded) {
+                collapseTimeout = setTimeout(() => {
+                    isExpanded = false;
+                    topBar.style.height = '60px';
+                    gameItem.classList.remove('show');
+                    hoverArea.classList.remove('active');
+                }, 100);
+            }
+        }
+
+        gamesButton.addEventListener('mouseenter', expandTopBar);
+        gamesButton.addEventListener('mouseleave', collapseTopBar);
+
+        gameItem.addEventListener('mouseenter', () => {
+            clearTimeout(collapseTimeout);
+            if (!isExpanded) {
+                expandTopBar();
+            }
+        });
+
+        gameItem.addEventListener('mouseleave', collapseTopBar);
+
+        hoverArea.addEventListener('mouseenter', () => {
+            clearTimeout(collapseTimeout);
+        });
+
+        hoverArea.addEventListener('mouseleave', collapseTopBar);
+
+        logoLink.addEventListener('mouseenter', () => {
+            clearTimeout(collapseTimeout);
+        });
+
+        logoLink.addEventListener('mouseleave', collapseTopBar);
+    </script>
+</body>
+</html>
